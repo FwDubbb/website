@@ -218,20 +218,85 @@ if (imageShell) {
 
 })();
 
-// Section links show where you are without hiding any case-study content.
-if ('IntersectionObserver' in window) {
-  const links = [...document.querySelectorAll('.project-sections a')];
-  const sections = new Map();
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => sections.set(entry.target.id, entry.isIntersecting));
-    const current = links.find(link => sections.get(link.hash.slice(1)));
-    links.forEach(link => {
-      if (link === current) link.setAttribute('aria-current', 'location');
+// Match the section highlight to the anchor's landing position below the sticky nav.
+(() => {
+  const navigation = document.querySelector('.project-sections');
+  if (!navigation) return;
+
+  const items = [...navigation.querySelectorAll('a[href^="#"]')]
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(item => item.section);
+  let destination = null;
+  let frame = 0;
+
+  function markCurrent(item) {
+    items.forEach(({ link }) => {
+      if (link === item?.link) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-  }, {rootMargin: '-20% 0px -40% 0px'});
-  links.forEach(link => {
-    const section = document.getElementById(link.hash.slice(1));
-    if (section) observer.observe(section);
+  }
+
+  function updateCurrent() {
+    frame = 0;
+    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+
+    if (destination) {
+      // Keep the clicked link selected throughout native smooth scrolling.
+      const maximum = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+      const landing = Math.min(maximum, Math.max(0,
+        scrollY + destination.section.getBoundingClientRect().top - offset));
+      markCurrent(destination);
+      if (Math.abs(scrollY - landing) > 2) return;
+      destination = null;
+    }
+
+    // More than one section can be visible; the last heading to cross this line wins.
+    let current = null;
+    items.forEach(item => {
+      if (item.section.getBoundingClientRect().top <= offset + 2) current = item;
+    });
+    // The final section may be too short to reach the anchor offset.
+    if (scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+      current = items.at(-1);
+    }
+    markCurrent(current);
+  }
+
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateCurrent);
+  }
+
+  navigation.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const item = items.find(({ link }) => link === event.target.closest('a'));
+    if (!item) return;
+    destination = item;
+    markCurrent(item);
+    scheduleUpdate();
   });
-}
+
+  function resumeTracking() {
+    destination = null;
+    scheduleUpdate();
+  }
+
+  // If the visitor interrupts a jump, immediately follow their manual scrolling.
+  window.addEventListener('wheel', resumeTracking, { passive: true });
+  window.addEventListener('touchstart', resumeTracking, { passive: true });
+  window.addEventListener('pointerdown', resumeTracking, { passive: true });
+  window.addEventListener('keydown', event => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) resumeTracking();
+  });
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('scrollend', resumeTracking);
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
+  window.addEventListener('hashchange', () => {
+    destination = items.find(({ link }) => link.hash === location.hash) || null;
+    if (destination) markCurrent(destination);
+    scheduleUpdate();
+  });
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
+  scheduleUpdate();
+})();
