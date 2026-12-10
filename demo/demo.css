@@ -1,5 +1,7 @@
 [hidden] { display: none !important; }
 .demo-archive { max-width: 1400px; }
+em2, .em2 { font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 500; font-style: normal; letter-spacing: -.025em; color : rgb(41, 39, 40);}
+
 .reveal-panel > *, .lock-panel, .phone-wrap { min-width: 0; }
 .back-link, .relock-button { display: inline-flex; align-items: center; min-height: 44px; }
 .back-link { color: var(--quiet); font-size: 14px; text-underline-offset: 4px; }
