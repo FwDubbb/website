@@ -1,10 +1,10 @@
 [hidden] { display: none !important; }
 .demo-archive { max-width: 1400px; }
 .back-link { color: var(--quiet); font-size: 14px; text-underline-offset: 4px; }
-.demo-main { flex: 1; display: grid; align-items: center; padding: 64px 0; }
+.demo-main { flex: 1; display: grid; align-items: center; padding-bottom: 64px; padding-top: 15px; }
 .lock-panel { width: min(100%, 620px); margin: auto; text-align: center; }
 .lock-seal { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 28px; border: 1px solid var(--line); border-radius: 22px; font-size: 27px;  background: rgba(255,255,255,.25); }
-.demo-eyebrow { color: #8d4636; font-size: 14px; letter-spacing: .13em; text-transform: uppercase; line-height: 1.6; margin: 0 0 20px; }
+.demo-eyebrow { font-size: 14px; letter-spacing: .13em; text-transform: uppercase; line-height: 1.6; margin: 0 0 20px; }
 .demo-main h1 { font-size: clamp(42px, 5vw, 70px); }
 .demo-main h1 em { font-family: Georgia, 'Times New Roman', serif; color: #8d4636; font-weight: 400; }
 .demo-note { color: #62645b; font-size: 16px; line-height: 1.8; margin: 24px 0 32px; }

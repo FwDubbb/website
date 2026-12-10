@@ -1,6 +1,6 @@
 // This is a casual surprise gate, not authentication. Public video files remain public.
 // Add your video path here, e.g. 'media/demo.mp4', when it is ready.
-const DEMO_VIDEO_SRC = '';
+const DEMO_VIDEO_SRC = 'demo.mp4';
 // SHA-256 of the passcode 12345. Change this digest to change the passcode.
 const PASSCODE_HASH = '5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5';
 
