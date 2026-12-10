@@ -32,7 +32,8 @@ function placeholder(number, view) {
 pieces.forEach((piece, index) => {
   const number = String(index + 1).padStart(2, '0');
   const article = document.createElement('article');
-  article.className = 'piece';
+  const isNegative = index % 2 === 1;
+  article.className = isNegative ? 'piece piece-negative' : 'piece';
   const header = document.createElement('div');
   header.className = 'piece-header';
   const title = document.createElement('h3');
