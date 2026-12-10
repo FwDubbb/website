@@ -310,3 +310,24 @@ blockquote small { display: block; font: 14px/1.8 var(--sans); margin-top: 12px;
 }
 .project-name { font-size: 18px; font-weight: 600; margin-bottom: 20px; }
 .project-sections a { transition: background .2s, color .2s; }
+
+html { -webkit-text-size-adjust: 100%; }
+section, article, .case-overview > *, .query-workbench > *, .source-board > * { min-width: 0; }
+h1, h2, h3, h4, p, dd { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .project-header a { font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
+  .project-sections { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; }
+  .project-sections a { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+  .compare-control-group button { min-height: 44px; }
+  .compare-image-shell img { min-width: 0; }
+  .source-board { padding: 20px; }
+  .query-inspector { position: static; max-height: none; }
+  .machine-switch { max-width: calc(100% - 24px); white-space: normal; }
+  blockquote { padding: 20px; font-size: 24px; }
+}
+@media (max-width: 380px) {
+  .project-header { gap: 8px; padding-inline: 12px; }
+  .project-header .back-link { padding-inline: 10px; }
+  .route-output { grid-template-columns: minmax(0, 1fr); }
+  .case-overview { padding: 18px; }
+}

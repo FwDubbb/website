@@ -1,5 +1,7 @@
 [hidden] { display: none !important; }
 .demo-archive { max-width: 1400px; }
+.reveal-panel > *, .lock-panel, .phone-wrap { min-width: 0; }
+.back-link, .relock-button { display: inline-flex; align-items: center; min-height: 44px; }
 .back-link { color: var(--quiet); font-size: 14px; text-underline-offset: 4px; }
 .demo-main { flex: 1; display: grid; align-items: center; padding-bottom: 64px; padding-top: 15px; }
 .lock-panel { width: min(100%, 620px); margin: auto; text-align: center; }
@@ -33,5 +35,12 @@ button:focus-visible, input:focus-visible, .back-link:focus-visible { outline: 2
 #demo-title:focus { outline: none; }
 @keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 700px) { .demo-main { padding-block: 45px; } .reveal-panel { grid-template-columns: 1fr; gap: 36px; } .demo-intro { text-align: center; margin: auto; } .phone-wrap { width: min(80vw, 290px); } }
-@media (max-width: 400px) { .passcode-row { flex-direction: column; } }
+@media (max-width: 500px) {
+  .passcode-row { flex-direction: column; }
+  .passcode-row button { min-height: 48px; }
+  .demo-main { padding-block: 32px; }
+  .demo-main h1 { font-size: clamp(32px, 9vw, 44px); }
+  .phone-wrap { width: min(100%, 290px); }
+  .demo-note br { display: none; }
+}
 @media (prefers-reduced-motion: reduce) { .reveal-panel { animation: none; } }

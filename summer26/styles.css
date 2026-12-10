@@ -242,3 +242,25 @@ a:hover { color: #8b0000; }
   .project-card:hover, .project-card:focus-visible { transform: none; }
 }
 summary:hover { color: #dc143c; }
+
+/* Phone layouts and touch controls. */
+html { -webkit-text-size-adjust: 100%; }
+main, section, article, .hero-actions > * { min-width: 0; }
+h1, h2, h3, p, a { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .site-header nav a, .archive-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .menu-toggle { min-width: 44px; min-height: 44px; }
+  .hero h1 { font-size: clamp(34px, 9vw, 60px); }
+  .hero-intro { clear: both; }
+  .card-copy > p:not(.card-category), .about-notes p { font-size: 16px; }
+  .card-category, .card-link { font-size: 14px; }
+  .hero-actions .button { flex: 1 1 220px; }
+}
+@media (max-width: 380px) {
+  .shell { width: calc(100% - 32px); }
+  .site-header { padding-inline: 16px; gap: 12px; }
+  .identity { gap: 8px; }
+  .identity span { font-size: 11px; }
+  .hero-sticker { float: none; margin: 0 0 24px; }
+  .education-record, .skills-grid article { padding: 20px; }
+}

@@ -1,30 +1,66 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="bl4nk — a catalogue of clothes made by William Osei-Hwere. Creative portfolio, 2026." />
   <title>bl4nk — Creative portfolio 2026</title>
-  <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="catalogue.js" defer></script>
 </head>
 <body>
-  <div class="archive">
+  <div class="page">
     <header class="masthead">
-      <a class="monogram" href="../index.html" aria-label="William Osei-Hwere home">W·O–H</a>
       <a class="home-link" href="../index.html">Back home</a>
+      <span class="maker-credit">By William Osei-Hwere</span>
+      <span>Creative portfolio</span>
+      <span>2026</span>
     </header>
-    <main class="main" aria-labelledby="bl4nk-title">
-      <p class="eyebrow">04 / bl4nk · Creative portfolio · 2026</p>
-      <h1 id="bl4nk-title">bl4nk</h1>
-      <p class="catalogue-intro">A catalogue of clothes I've made.</p>
-      <section class="catalogue" aria-labelledby="catalogue-title">
-        <h2 id="catalogue-title">Clothing catalogue</h2>
-        <p>Photos coming soon.</p>
-        <!-- Add clothing photos and captions here when the collection is ready. -->
+    <main>
+      <div class="title-row">
+        <h1>bl4nk</h1>
+        <span class="edition" aria-label="Portfolio number 04">04</span>
+      </div>
+      <section class="intro" aria-labelledby="collection-title">
+        <div>
+          <p class="eyebrow">Clothes, made by me.</p>
+          <h2 id="collection-title">From an idea.<br />To something<br /><span>you can wear.</span></h2>
+          <p class="intro-note">A catalogue of things I've made.<br />Ten pieces. Two looks at each.</p>
+        </div>
+        <div class="fabric-label" aria-label="Collection details">
+          <span>bl4nk / 2026</span>
+          <strong>Made.<br />Worn.<br />Kept.</strong>
+          <span>10 pieces / 20 photographs</span>
+        </div>
       </section>
+      <section class="makers-note" aria-labelledby="note-title">
+        <div class="note-heading">
+          <span class="note-kicker">A note from the maker</span>
+          <h2 id="note-title">A few<br /> loose<br /> <em>threads.</em></h2>
+          <span class="note-mark" aria-hidden="true">&ldquo;</span>
+        </div>
+        <div class="note-body">
+          <div class="note-copy">
+            <!-- Replace these two paragraphs with your own writing. -->
+            <p>This is where I'll share a little of the story behind bl4nk: what got me making clothes, what inspires me, and what I want these pieces to say.</p>
+            <p>There's room here for the process, too. The fabrics, the experiments, the things that didn't quite work, and the details that made it into the finished clothes.</p>
+          </div>
+          <p class="note-signature">William / bl4nk</p>
+        </div>
+      </section>
+      <div class="catalogue-heading">
+        <h2>The catalogue</h2>
+        <span>01—10 / Photos coming soon</span>
+      </div>
+      <div class="catalogue" id="catalogue"></div>
+      <noscript><p>Enable JavaScript to view the ten clothing entries. Photos are coming soon.</p></noscript>
     </main>
-    <footer class="footer-note"><span>William Osei-Hwere</span><span>2026</span></footer>
+   
   </div>
+  <dialog id="photo-viewer" aria-label="Clothing photograph">
+    <button class="close-viewer" type="button">Close photo</button>
+    <img id="viewer-image" alt="" />
+    <p id="viewer-caption"></p>
+  </dialog>
 </body>
 </html>

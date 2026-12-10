@@ -7,6 +7,10 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+main, section, header > *, footer > * { min-width: 0; }
+h1, p { overflow-wrap: anywhere; }
+a, button { touch-action: manipulation; }
 body {
   background: var(--paper);
   color: var(--ink);
@@ -107,15 +111,22 @@ h1 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter
 @media (min-width: 1600px) { .season-year { font-size: 174px; } }
 @media (max-width: 600px) {
   .archive { padding-top: 22px; }
-  .masthead { padding-bottom: 18px; }
+  .masthead { padding-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+  .monogram { display: inline-flex; align-items: center; min-height: 44px; }
+  .edition, .eyebrow, .season-top { font-size: 14px; }
+  .intro-note { font-size: 16px; }
   .main { padding-block: 42px; }
   .introduction { margin-bottom: 30px; }
   .seasons { grid-template-columns: 1fr; }
   .season { padding: 20px 16px; }
   .season + .season { border-left: 0; border-top: 1px solid var(--line); }
   .season-year { font-size: clamp(80px, 23vw, 130px); margin-block: 22px; }
-  .season-top { font-size: 9px; }
-  .footer-note { font-size: 9px; }
+  .season-top, .season-bottom { flex-wrap: wrap; font-size: 14px; }
+  .footer-note { flex-wrap: wrap; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .archive { padding-inline: 16px; }
+  h1 { font-size: clamp(30px, 9vw, 38px); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
