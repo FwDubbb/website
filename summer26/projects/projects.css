@@ -34,6 +34,7 @@ h2, h3 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 500; }
 h4 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 500; }
 h5 { font-size: 20px; }
 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+em2, .em2 { font-family: "Caveat", "Segoe Print", "Bradley Hand", cursive; font-weight: 500; font-style: normal; letter-spacing: -.025em;}
 .shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 .skip-link { position: fixed; top: 8px; left: 16px; padding: 12px 18px; z-index: 100; background: var(--dark); color: var(--on-dark); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
