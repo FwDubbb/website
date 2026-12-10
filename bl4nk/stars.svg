@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260">
+  <defs>
+    <path id="star" d="M0-10 2.8-3.5 9.5-3.1 4.5 1.5 5.9 8.1 0 4.7-5.9 8.1-4.5 1.5-9.5-3.1-2.8-3.5Z"/>
+    <path id="sparkle" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z"/>
+  </defs>
+  <g fill="#8b0000" opacity=".2">
+    <use href="#star" transform="translate(22 27) rotate(-14) scale(.8)"/>
+    <use href="#star" transform="translate(149 18) rotate(20) scale(.55)"/>
+    <use href="#star" transform="translate(226 78) rotate(-12) scale(1.1)"/>
+    <use href="#star" transform="translate(89 111) rotate(15) scale(.7)"/>
+    <use href="#star" transform="translate(28 183) rotate(24) scale(.55)"/>
+    <use href="#star" transform="translate(171 169) rotate(-18) scale(.85)"/>
+    <use href="#star" transform="translate(113 232) rotate(8) scale(1)"/>
+    <use href="#star" transform="translate(239 226) rotate(28) scale(.6)"/>
+  </g>
+  <g fill="#dc143c" opacity=".26">
+    <use href="#sparkle" transform="translate(84 44) scale(.65)"/>
+    <use href="#sparkle" transform="translate(166 85) scale(.85)"/>
+    <use href="#sparkle" transform="translate(35 111) scale(.45)"/>
+    <use href="#sparkle" transform="translate(119 173) scale(.5)"/>
+    <use href="#sparkle" transform="translate(220 150) scale(.55)"/>
+    <use href="#sparkle" transform="translate(45 240) scale(.7)"/>
+    <use href="#sparkle" transform="translate(189 244) scale(.45)"/>
+  </g>
+</svg>
