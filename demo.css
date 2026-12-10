@@ -1,0 +1,37 @@
+[hidden] { display: none !important; }
+.demo-archive { max-width: 1400px; }
+.back-link { color: var(--quiet); font-size: 14px; text-underline-offset: 4px; }
+.demo-main { flex: 1; display: grid; align-items: center; padding: 64px 0; }
+.lock-panel { width: min(100%, 620px); margin: auto; text-align: center; }
+.lock-seal { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 28px; border: 1px solid var(--line); border-radius: 22px; font-size: 27px;  background: rgba(255,255,255,.25); }
+.demo-eyebrow { color: #8d4636; font-size: 14px; letter-spacing: .13em; text-transform: uppercase; line-height: 1.6; margin: 0 0 20px; }
+.demo-main h1 { font-size: clamp(42px, 5vw, 70px); }
+.demo-main h1 em { font-family: Georgia, 'Times New Roman', serif; color: #8d4636; font-weight: 400; }
+.demo-note { color: #62645b; font-size: 16px; line-height: 1.8; margin: 24px 0 32px; }
+.unlock-form { max-width: 460px; margin: auto; text-align: left; }
+.unlock-form label { display: block; font-size: 14px; margin-bottom: 10px; }
+.passcode-row { display: flex; gap: 10px; }
+.passcode-row input { width: 100%; min-width: 0; border: 1px solid #93958b; border-radius: 6px; padding: 15px; background: rgba(255,255,255,.4); color: var(--ink); font: inherit; font-size: 18px; letter-spacing: .18em; }
+.passcode-row button { flex-shrink: 0; background: var(--ink); color: var(--paper); border: 0; border-radius: 6px; padding: 14px 20px; font: inherit; font-size: 16px; cursor: pointer; }
+.passcode-row button:hover { background: #8d4636; }
+.form-message { min-height: 24px; color: #913927; font-size: 14px; line-height: 1.6; margin: 10px 0 0; }
+.reveal-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; width: min(100%, 1050px); margin: auto; animation: reveal .55s ease both; }
+.demo-intro { max-width: 520px; }
+.relock-button { border: 0; border-bottom: 1px solid var(--line); padding: 0 0 7px; background: transparent; color: var(--quiet); font: inherit; font-size: 14px; cursor: pointer; }
+.phone-wrap { justify-self: center; width: min(100%, 310px); }
+.phone { position: relative; width: 100%; aspect-ratio: 9 / 18.5; padding: 10px; border: 2px solid #55564f; border-radius: 46px; background: #191a19; box-shadow: 0 28px 60px -20px rgba(25,26,23,.4), inset 0 0 0 3px #30312e; }
+.phone-screen { height: 100%; overflow: hidden; border-radius: 35px; background: #242c29; }
+.phone-island { position: absolute; z-index: 2; width: 88px; height: 25px; border-radius: 20px; top: 19px; left: 50%; transform: translateX(-50%); background: #101110; pointer-events: none; }
+.phone-home { position: absolute; width: 90px; height: 4px; border-radius: 4px; background: #aaa; bottom: 17px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+.phone video { display: block; height: 100%; width: 100%; object-fit: contain; background: #000; padding-block: 40px 24px; }
+.video-placeholder { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; color: #eeeae0; text-align: center; background: radial-gradient(ellipse at 25% 15%, #455b4c, transparent 75%), #202722; }
+.placeholder-play { width: 64px; height: 64px; display: grid; place-items: center; padding-left: 4px; border: 1px solid #95a593; border-radius: 50%; color: #d5dfcb; font-size: 22px; }
+.video-placeholder p { font-family: Georgia, serif; font-size: 27px; margin: 24px 0 12px; }
+.video-placeholder > span:last-child { color: #bdc7b9; font-size: 14px; line-height: 1.6; }
+.phone-caption { text-align: center; color: var(--quiet); font-size: 14px; margin: 20px 0 0; }
+button:focus-visible, input:focus-visible, .back-link:focus-visible { outline: 2px solid #8d4636; outline-offset: 4px; }
+#demo-title:focus { outline: none; }
+@keyframes reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 700px) { .demo-main { padding-block: 45px; } .reveal-panel { grid-template-columns: 1fr; gap: 36px; } .demo-intro { text-align: center; margin: auto; } .phone-wrap { width: min(80vw, 290px); } }
+@media (max-width: 400px) { .passcode-row { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .reveal-panel { animation: none; } }

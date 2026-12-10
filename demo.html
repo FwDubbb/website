@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>A little surprise — William Osei-Hwere</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="demo.css" />
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <div class="archive demo-archive">
+    <header class="masthead">
+      <a class="monogram" href="index.html" aria-label="Back to the landing page">W·O–H</a>
+      <a class="back-link" href="index.html">&larr; Back home</a>
+    </header>
+    <main class="demo-main">
+      <section class="lock-panel" id="lock-panel" aria-labelledby="lock-title">
+        <div class="lock-seal" aria-hidden="true">&#128274;</div>
+        <p class="demo-eyebrow">Medora Exploration Guide Demo</p>
+        <h1 id="lock-title">This is a screen recording of the app being used<br/><em>Please do not share.</em></h1>
+        <p class="demo-note">Contact William for the passcode to access the demo.</p>
+        <form id="unlock-form" class="unlock-form">
+          <label for="passcode">Your passcode</label>
+          <div class="passcode-row">
+            <input id="passcode" name="passcode" type="password" inputmode="numeric" autocomplete="off" required aria-describedby="unlock-message" />
+            <button type="submit">Open demo</button>
+          </div>
+          <p class="form-message" id="unlock-message" role="status" aria-live="polite"></p>
+        </form>
+        <noscript><p>Enable JavaScript to open your surprise.</p></noscript>
+      </section>
+      <section class="reveal-panel" id="reveal-panel" aria-labelledby="demo-title" hidden>
+        <div class="demo-intro">
+          <p class="demo-eyebrow">Quick 4 minute demo.</p>
+          <h1 id="demo-title" tabindex="-1">By William O-H.</h1>
+          <p class="demo-note">A little look at the web app I've been building.<br />Press play and take a look around.</p>
+          <button class="relock-button" id="relock-button" type="button">Lock it back up</button>
+        </div>
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-island" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <video id="demo-video" controls playsinline preload="metadata" aria-label="Web app demo video" hidden></video>
+              <div class="video-placeholder" id="video-placeholder">
+                <span class="placeholder-play" aria-hidden="true">&#9654;</span>
+                <p>Your front-row seat.</p>
+                <span>The demo is coming soon.</span>
+              </div>
+            </div>
+            <div class="phone-home" aria-hidden="true"></div>
+          </div>
+          <p class="phone-caption">A little preview of what's possible.</p>
+        </div>
+      </section>
+    </main>
+    <footer class="footer-note"><span>Made by William.</span><span>A little surprise</span></footer>
+  </div>
+</body>
+</html>
