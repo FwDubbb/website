@@ -12,6 +12,7 @@ const pieces = [
   { title: 'Piece 08', photos: ['pics/p15.png', 'pics/p16.png'] },
   { title: 'Piece 09', photos: ['pics/p17.png', 'pics/p18.png'] },
   { title: 'Piece 10', photos: ['pics/p19.png', 'pics/p20.png'] },
+  { title: 'Piece 11', photos: ['pics/p21.png', 'pics/p22.png'] }
 ];
 
 const catalogue = document.getElementById('catalogue');
